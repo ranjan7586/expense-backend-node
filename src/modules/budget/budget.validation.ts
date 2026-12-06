@@ -48,8 +48,9 @@ export const budgetValidation = [
   body("month")
     .if(body("period").equals("monthly"))
     .notEmpty()
+    .withMessage("Month is required for monthly budget")
     .isInt({ min: 1, max: 12 })
-    .withMessage("Month is required for monthly budget"),
+    .withMessage("Invalid month"),
   body("month")
     .if(body("period").not().equals("monthly"))
     .custom((value) => {

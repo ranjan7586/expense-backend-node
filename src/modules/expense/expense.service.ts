@@ -29,7 +29,10 @@ class ExpenseService {
     const expenses = await Expense.find({
       createdBy: userId,
       deletedAt: null,
-    }).populate("category", ["name", "type"]);
+    })
+      .populate("category", ["name", "type"])
+      .sort({ date: -1 });
+
     return expenses;
   };
 
@@ -102,7 +105,7 @@ class ExpenseService {
         },
       },
     ]);
-    console.log(result)
+    console.log(result);
     return result[0]?.total || 0;
   };
 }
